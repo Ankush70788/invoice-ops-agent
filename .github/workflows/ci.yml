@@ -1,0 +1,15 @@
+name: ci
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run check
+      # Free, offline plumbing check with the scripted model. Run the real-model eval by hand or nightly with a key.
+      - run: npm run eval && npm run gate
+        env: { MODEL: scripted }

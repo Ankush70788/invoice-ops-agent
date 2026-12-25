@@ -1,0 +1,42 @@
+{
+  "name": "invoice-ops-agent",
+  "version": "0.1.0",
+  "description": "Agentic invoice processing: LLM agent + MCP tools + deterministic approval rules + human review + evals",
+  "scripts": {
+    "data": "tsx --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/data.ts",
+    "mcp": "tsx --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/mcp/server.ts",
+    "run:one": "tsx --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/cli.ts run",
+    "queue": "tsx --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/cli.ts queue",
+    "review": "tsx --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/cli.ts review",
+    "audit": "tsx --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/cli.ts audit",
+    "eval": "tsx --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/eval/run.ts",
+    "gate": "tsx --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/eval/gate.ts",
+    "judge": "tsx --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/eval/judge.ts",
+    "kappa": "tsx --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/eval/kappa.ts",
+    "improve": "tsx --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/harness/improve.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/context-async-hooks": "^3.2.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.303.0",
+    "@opentelemetry/sdk-trace": "^3.2.0",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  }
+}
