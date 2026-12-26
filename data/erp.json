@@ -493,6 +493,150 @@
       "vendor_id": "V5J",
       "status": "open",
       "amount": 383680
+    },
+    {
+      "po_number": "PO-50243",
+      "vendor_id": "V5E",
+      "status": "open",
+      "amount": 467291
+    },
+    {
+      "po_number": "PO-50246",
+      "vendor_id": "V1J",
+      "status": "open",
+      "amount": 126302
+    },
+    {
+      "po_number": "PO-50249",
+      "vendor_id": "V6E",
+      "status": "open",
+      "amount": 609213
+    },
+    {
+      "po_number": "PO-50252",
+      "vendor_id": "V2E",
+      "status": "open",
+      "amount": 623524
+    },
+    {
+      "po_number": "PO-50255",
+      "vendor_id": "V4J",
+      "status": "open",
+      "amount": 802835
+    },
+    {
+      "po_number": "PO-50258",
+      "vendor_id": "V1E",
+      "status": "open",
+      "amount": 560846
+    },
+    {
+      "po_number": "PO-50261",
+      "vendor_id": "V2E",
+      "status": "open",
+      "amount": 246257
+    },
+    {
+      "po_number": "PO-50264",
+      "vendor_id": "V3J",
+      "status": "open",
+      "amount": 531168
+    },
+    {
+      "po_number": "PO-50267",
+      "vendor_id": "V5E",
+      "status": "open",
+      "amount": 811679
+    },
+    {
+      "po_number": "PO-50268",
+      "vendor_id": "V5E",
+      "status": "open",
+      "amount": 811679
+    },
+    {
+      "po_number": "PO-50270",
+      "vendor_id": "V1J",
+      "status": "open",
+      "amount": 314490
+    },
+    {
+      "po_number": "PO-50271",
+      "vendor_id": "V1J",
+      "status": "open",
+      "amount": 314490
+    },
+    {
+      "po_number": "PO-50273",
+      "vendor_id": "V6E",
+      "status": "open",
+      "amount": 521301
+    },
+    {
+      "po_number": "PO-50274",
+      "vendor_id": "V6E",
+      "status": "open",
+      "amount": 521301
+    },
+    {
+      "po_number": "PO-50276",
+      "vendor_id": "V4E",
+      "status": "open",
+      "amount": 50512
+    },
+    {
+      "po_number": "PO-50277",
+      "vendor_id": "V4E",
+      "status": "open",
+      "amount": 50512
+    },
+    {
+      "po_number": "PO-50279",
+      "vendor_id": "V3J",
+      "status": "open",
+      "amount": 197923
+    },
+    {
+      "po_number": "PO-50280",
+      "vendor_id": "V3J",
+      "status": "open",
+      "amount": 197923
+    },
+    {
+      "po_number": "PO-50282",
+      "vendor_id": "V1E",
+      "status": "open",
+      "amount": 93434
+    },
+    {
+      "po_number": "PO-50283",
+      "vendor_id": "V1E",
+      "status": "open",
+      "amount": 93434
+    },
+    {
+      "po_number": "PO-50285",
+      "vendor_id": "V6E",
+      "status": "open",
+      "amount": 702845
+    },
+    {
+      "po_number": "PO-50286",
+      "vendor_id": "V6E",
+      "status": "open",
+      "amount": 702845
+    },
+    {
+      "po_number": "PO-50288",
+      "vendor_id": "V2J",
+      "status": "open",
+      "amount": 147356
+    },
+    {
+      "po_number": "PO-50289",
+      "vendor_id": "V2J",
+      "status": "open",
+      "amount": 147356
     }
   ],
   "paid_invoices": [

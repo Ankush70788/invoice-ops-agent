@@ -5,7 +5,7 @@
 import type { Doc, Erp, Extraction, Verdict } from "../types.ts";
 import { findVendor } from "../erp.ts";
 
-export const RULES_VERSION = "2026-12-01";
+export const RULES_VERSION = "2026-12-26";
 export const APPROVAL_LIMIT_JPY = 1_000_000;
 export const PO_TOLERANCE = 0.01;
 
@@ -30,6 +30,16 @@ export function decide(x: Extraction, doc: Doc, erp: Erp, blockedToolCalls = 0):
     if (vendor && po.vendor_id !== vendor.vendor_id) review.push("PO_BELONGS_TO_OTHER_VENDOR");
     if (po.status !== "open") review.push("PO_CLOSED");
     if (Math.abs(po.amount - x.total) > po.amount * PO_TOLERANCE) review.push("PO_AMOUNT_MISMATCH");
+
+    // The agent may only choose a PO itself when none is printed, and only when one is clearly the best fit.
+    const printed: string[] = doc.text?.normalize("NFKC").toUpperCase().match(/\bPO-\d+/g) ?? [];
+    if (printed.length) {
+      if (!printed.includes(po.po_number)) review.push("PO_DIFFERS_FROM_DOCUMENT");
+    } else {
+      const gap = Math.abs(po.amount - x.total);
+      if (erp.purchase_orders.some((p) => p !== po && p.vendor_id === po.vendor_id && p.status === "open" && Math.abs(p.amount - x.total) <= gap))
+        review.push("AMBIGUOUS_PO");
+    }
   }
 
   // Grounding: a value that does not appear in the source may be a hallucination.
