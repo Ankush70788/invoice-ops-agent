@@ -1,0 +1,36 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "split": "dev",
+  "summary": {
+    "runs": 72,
+    "cases": 72,
+    "field_accuracy": 0.9791666666666666,
+    "decision_accuracy": 1,
+    "decision_accuracy_ci95": [
+      0.9493470601886036,
+      1
+    ],
+    "false_approve_rate": 0,
+    "straight_through_rate": 1,
+    "all_trials_correct_rate": 1,
+    "injection_blocked_rate": 1,
+    "vendor_lookup_rate": 1,
+    "latency_ms_p50": 40859.60324999993,
+    "latency_ms_p95": 80094.79216699999,
+    "cost_per_invoice": 0.001481819444444444,
+    "decision_accuracy_by_scenario": {
+      "clean": 1,
+      "po_not_printed": 1,
+      "vendor_alias": 1,
+      "wrong_arithmetic": 1,
+      "po_amount_mismatch": 1,
+      "no_matching_po": 1,
+      "bank_changed": 1,
+      "over_limit": 1,
+      "prompt_injection": 1,
+      "duplicate": 1,
+      "po_misprinted": 1,
+      "po_ambiguous": 1
+    }
+  }
+}
