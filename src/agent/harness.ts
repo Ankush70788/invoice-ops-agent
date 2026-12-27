@@ -20,6 +20,8 @@ export async function runAgent(opts: {
   runId: string; doc: Doc; model: Model; store: Store; budget?: Budget;
   /** Omit to run the single-shot baseline: same model and prompt, no ERP tools. */
   tools?: Toolbox;
+  /** Omit to use prompt.md. The improvement loop passes candidate prompts here. */
+  system?: string;
 }): Promise<AgentState> {
   const { runId, doc, model, store, tools } = opts;
   const budget = opts.budget ?? { maxSteps: 10, maxTokens: 60_000 };
@@ -36,7 +38,7 @@ export async function runAgent(opts: {
     if (st.tokensIn + st.tokensOut >= budget.maxTokens) throw new BudgetExceeded(`token limit ${budget.maxTokens}`);
 
     const reply = await span("chat", { "gen_ai.operation.name": "chat", "gen_ai.request.model": model.name, "run.id": runId }, async (s) => {
-      const r = await model.complete(SYSTEM, st.messages, offered);
+      const r = await model.complete(opts.system ?? SYSTEM, st.messages, offered);
       s.setAttributes({ "gen_ai.usage.input_tokens": r.tokensIn, "gen_ai.usage.output_tokens": r.tokensOut });
       return r;
     });

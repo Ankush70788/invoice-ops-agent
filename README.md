@@ -36,6 +36,7 @@ Then set `MODEL` to a Gemini model and `LLM_API_KEY` to your Gemini key in `.env
 | `npm run queue`, `npm run review -- <run> --decision approve --by you` | Human review |
 | `npm run audit -- <run>` | Who did what, and when |
 | `npm run improve` | Lets a coding agent propose a prompt change in an isolated worktree, behind checks |
+| `npm run improve:loop` | Repeats that automatically: the coding agent works in a Docker container with no network, prompts are tested in stages, and a person decides. Needs Docker and a real model |
 
 ## Design choices
 

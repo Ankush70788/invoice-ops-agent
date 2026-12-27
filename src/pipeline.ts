@@ -9,7 +9,7 @@ import type { Doc, Erp, Verdict } from "./types.ts";
 export type Outcome = { runId: string; agent: AgentState | null; verdict: Verdict; ms: number };
 
 /** document -> agent -> rules -> approve | human queue | reject. Any failure goes to a human, never to payment. */
-export function processDoc(o: { runId: string; doc: Doc; model: Model; erp: Erp; store: Store; tools?: Toolbox; budget?: Budget }): Promise<Outcome> {
+export function processDoc(o: { runId: string; doc: Doc; model: Model; erp: Erp; store: Store; tools?: Toolbox; budget?: Budget; system?: string }): Promise<Outcome> {
   return span("invoice", { "run.id": o.runId, "doc.id": o.doc.id }, async (s) => {
     const t0 = performance.now();
     o.store.audit(o.runId, "system", "RECEIVED", { doc: o.doc.id, model: o.model.name });
