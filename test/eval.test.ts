@@ -27,14 +27,14 @@ test("coding-agent harness: scope, checks and isolation", () => {
   const repo = mkdtempSync(join(tmpdir(), "repo-"));
   const git = (...a: string[]) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...a], { cwd: repo, encoding: "utf8" });
   git("init", "-q"); git("config", "user.name", "t"); git("config", "user.email", "t@t");
-  mkdirSync(join(repo, "src/agent"), { recursive: true }); writeFileSync(join(repo, "src/agent/prompt.ts"), "old\n"); writeFileSync(join(repo, "gold.jsonl"), "gold\n");
+  mkdirSync(join(repo, "src/agent"), { recursive: true }); writeFileSync(join(repo, "src/agent/prompt.md"), "old\n"); writeFileSync(join(repo, "gold.jsonl"), "gold\n");
   git("add", "-A"); git("commit", "-qm", "init");
   expect(attempt(repo, "echo cheat > gold.jsonl", "true").status).toBe("REJECTED_SCOPE");
   expect(attempt(repo, "echo cheat > gold.jsonl && git commit -qam sneaky", "true").status).toBe("REJECTED_SCOPE");
-  expect(attempt(repo, "echo new > src/agent/prompt.ts", "false").status).toBe("CHECKS_FAILED");
+  expect(attempt(repo, "echo new > src/agent/prompt.md", "false").status).toBe("CHECKS_FAILED");
   expect(attempt(repo, "true", "true").status).toBe("NO_CHANGE");
-  const ok = attempt(repo, "echo new > src/agent/prompt.ts", "grep -q new src/agent/prompt.ts");
+  const ok = attempt(repo, "echo new > src/agent/prompt.md", "grep -q new src/agent/prompt.md");
   expect(ok.status).toBe("READY_FOR_REVIEW");
-  expect(readFileSync(join(repo, "src/agent/prompt.ts"), "utf8")).toBe("old\n"); // main copy untouched
+  expect(readFileSync(join(repo, "src/agent/prompt.md"), "utf8")).toBe("old\n"); // main copy untouched
   expect(git("branch", "--list", "improve/*").trim().split("\n")).toHaveLength(1);
 });

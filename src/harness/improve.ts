@@ -2,7 +2,7 @@
  * A harness for a CODING agent. It lets one try to improve the invoice agent's prompt, but in an isolated git worktree,
  * with a short list of files it may touch, and with checks it cannot edit. Nothing is merged: you get a branch to review.
  *
- *   CODER_CMD='claude -p "Read out/agent-dev.json misses, then improve src/agent/prompt.ts" --allowedTools "Read,Edit"' \
+ *   CODER_CMD='claude -p "Read out/agent-dev.json misses, then improve src/agent/prompt.md" --allowedTools "Read,Edit"' \
  *   CHECK_CMD='npm run check && npm run eval -- --trials 3 && npm run gate' npm run improve
  */
 import { execFileSync, execSync } from "node:child_process";
@@ -10,7 +10,7 @@ import { cpSync, existsSync, mkdtempSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-export const EDITABLE = [/^src\/agent\/prompt\.ts$/, /^skills\//];
+export const EDITABLE = [/^src\/agent\/prompt\.md$/, /^skills\//];
 /** Editing tests, gold data, graders or rules would be "marking its own homework". */
 export const outOfBounds = (files: string[]) => files.filter((f) => !EDITABLE.some((r) => r.test(f)));
 
@@ -35,6 +35,9 @@ export function attempt(repo: string, coderCmd: string, checkCmd: string, timeou
     const files = git(dir, "diff", "--cached", "--name-only", git(repo, "rev-parse", "HEAD").trim()).split("\n").filter(Boolean);
     if (!files.length) return { status: "NO_CHANGE", branch, files, log: coder.log };
     if (outOfBounds(files).length) return { status: "REJECTED_SCOPE", branch, files, log: `Not allowed: ${outOfBounds(files).join(", ")}` };
+    // A link in place of an allowed file could point at the answer key, and its content would become the prompt.
+    const links = git(dir, "ls-files", "-s", "--", ...files).split("\n").filter((l) => l.startsWith("120000"));
+    if (links.length) return { status: "REJECTED_SCOPE", branch, files, log: `Links are not allowed: ${links.join(", ")}` };
     const check = run(checkCmd);
     if (!check.ok) return { status: "CHECKS_FAILED", branch, files, log: check.log };
     if (git(dir, "diff", "--cached", "--name-only").trim()) git(dir, "commit", "-q", "-m", "Prompt change proposed by coding agent (checks passed)");
